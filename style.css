@@ -1,0 +1,467 @@
+/* style.css */
+:root {
+    --green: #4CAF50;
+    --green-dark: #388E3C;
+    --green-tint: #EAF6EA;
+    --red: #E53935;
+    --red-tint: #FDECEC;
+    --text: #222;
+    --muted: #777;
+    --border: #e2e2e2;
+    --bg: #f8f8f8;
+}
+
+@font-face {
+    font-family: 'Bloc';
+    src: url('./fonts/bloc.otf') format('opentype');
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+}
+
+.game-container {
+    position: relative;
+    background: white;
+    max-width: 600px;
+    width: 100%;
+    padding: 1.5rem 1rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Thin green accent along the top of the card */
+.game-container::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--green-dark), var(--green), #9CCC65);
+}
+
+.game-container h1 {
+    font-size: clamp(1.8rem, 5vw, 2rem);
+    margin: 0.25rem 0 1rem;
+    font-family: 'Bloc', sans-serif;
+    font-weight: normal;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+    font-family: inherit;
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 0.85rem 1.6rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1rem;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+button:not(.option):hover {
+    background: var(--green-dark);
+    box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(76, 175, 80, 0.45);
+    outline-offset: 2px;
+}
+
+/* ---------- Start screen ---------- */
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin: 0 0 0.4rem;
+}
+
+#start-screen h2 {
+    font-size: 1.35rem;
+    margin: 0 0 0.75rem;
+}
+
+.intro {
+    color: #444;
+    line-height: 1.5;
+    margin: 0 auto 1rem;
+    max-width: 30rem;
+}
+
+.meta {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+}
+
+/* ---------- Quiz header + progress ---------- */
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+}
+
+#score-label {
+    font-weight: 700;
+    color: var(--green-dark);
+    display: inline-block;
+}
+
+#score-label.bump {
+    animation: bump 0.45s ease;
+}
+
+.progress-track {
+    height: 6px;
+    background: #eee;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--green), #9CCC65);
+    border-radius: 999px;
+    transition: width 0.5s ease;
+}
+
+/* ---------- Question ---------- */
+
+.question-card h2 {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    margin: 0 0 1.1rem;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    margin: 0;
+    padding: 0.8rem 0.9rem;
+    background: white;
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s, opacity 0.3s, box-shadow 0.2s;
+    animation: fadeUp 0.35s ease both;
+    animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+}
+
+.option:hover:not(:disabled) {
+    background: var(--green-tint);
+    border-color: var(--green);
+    box-shadow: none;
+    transform: translateX(3px);
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.letter {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #555;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.option:hover:not(:disabled) .letter {
+    border-color: var(--green);
+    color: var(--green-dark);
+}
+
+.option-text {
+    flex: 1;
+    line-height: 1.35;
+}
+
+.mark {
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+/* Answer states */
+.option.correct,
+.option.reveal {
+    border-color: var(--green);
+    background: var(--green-tint);
+}
+
+.option.correct {
+    animation: pop 0.4s ease;
+}
+
+.option.correct .letter,
+.option.reveal .letter {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+}
+
+.option.correct .mark,
+.option.reveal .mark {
+    color: var(--green-dark);
+}
+
+.option.wrong {
+    border-color: var(--red);
+    background: var(--red-tint);
+    animation: shake 0.4s ease;
+}
+
+.option.wrong .letter {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+}
+
+.option.wrong .mark {
+    color: var(--red);
+}
+
+.option.faded {
+    animation: none;
+    opacity: 0.45;
+}
+
+.option.reveal {
+    animation: none;
+}
+
+/* ---------- Feedback ---------- */
+
+.feedback {
+    margin-top: 1.1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 10px;
+    text-align: left;
+    line-height: 1.5;
+    border-left: 5px solid var(--green);
+    background: var(--green-tint);
+    animation: fadeUp 0.35s ease both;
+}
+
+.feedback.is-wrong {
+    border-left-color: var(--red);
+    background: var(--red-tint);
+}
+
+.feedback p {
+    margin: 0 0 0.4rem;
+}
+
+.feedback-headline {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--green-dark);
+}
+
+.feedback.is-wrong .feedback-headline {
+    color: var(--red);
+}
+
+.feedback button {
+    margin-top: 0.6rem;
+}
+
+/* ---------- End screen ---------- */
+
+.score-ring {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0.5rem auto 1rem;
+}
+
+.score-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-bg {
+    fill: none;
+    stroke: #eee;
+    stroke-width: 10;
+}
+
+.ring-fill {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#end-screen.perfect .score-ring {
+    animation: glow 1.6s ease 1.1s 2;
+    border-radius: 50%;
+}
+
+.score-number {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    font-weight: 700;
+}
+
+.score-of {
+    font-size: 1.1rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+#score-comment {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    max-width: 28rem;
+    margin: 0 auto 1rem;
+}
+
+#result-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.result-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    animation: dotIn 0.3s ease both;
+    animation-delay: calc(var(--i) * 70ms + 300ms);
+}
+
+.result-dot.is-correct { background: var(--green); }
+.result-dot.is-wrong { background: var(--red); opacity: 0.8; }
+
+/* ---------- Animations ---------- */
+
+.screen.enter,
+.question-card.enter {
+    animation: fadeUp 0.4s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.025); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%  { transform: translateX(-5px); }
+    40%  { transform: translateX(5px); }
+    60%  { transform: translateX(-3px); }
+    80%  { transform: translateX(3px); }
+}
+
+@keyframes bump {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+@keyframes dotIn {
+    from { opacity: 0; transform: scale(0); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+    50%      { box-shadow: 0 0 0 12px rgba(76, 175, 80, 0.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- Desktop / tablet ---------- */
+
+@media (min-width: 700px) {
+    .game-container {
+        padding: 2rem;
+    }
+
+    button {
+        width: auto;
+    }
+
+    /* Answer options stay full width */
+    .option {
+        width: 100%;
+    }
+}
